@@ -127,7 +127,19 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Create a local `.env` file in `project infosys/`:
+Copy the supplied configuration template and add your own credentials:
+
+**Windows PowerShell**
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux**
+```bash
+cp .env.example .env
+```
+
+Edit the new `.env` file:
 
 ```env
 PINECONE_API_KEY=your_pinecone_api_key
@@ -135,6 +147,8 @@ PINECONE_ENV=your_pinecone_region
 PINECONE_INDEX_NAME=your_index_name
 GEMINI_API_KEY=your_google_ai_api_key
 ```
+
+The same environment-variable template is included beside the RAG notebook in `infosys Internship/InfosysRAG-main/`.
 
 Do not commit `.env` or real credentials. Configure the Pinecone index with the embedding dimension expected by the selected embedding model.
 
